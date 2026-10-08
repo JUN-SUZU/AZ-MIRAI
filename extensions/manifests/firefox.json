@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "AZ-MIRAI 自動再認証",
+  "version": "1.2.0",
+  "description": "設定したAZ-MIRAIサイトで画面を開かずバックグラウンドで再認証し、現在の接続情報を更新します。",
+  "permissions": ["alarms", "storage"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "scripts": ["core.js", "background.js"] },
+  "action": { "default_popup": "popup.html", "default_title": "AZ-MIRAI 自動再認証" },
+  "browser_specific_settings": { "gecko": { "id": "az-mirai-renewal@extensions.az-mirai.example", "strict_min_version": "140.0", "data_collection_permissions": { "required": ["authenticationInfo", "locationInfo"] } } },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'" }
+}

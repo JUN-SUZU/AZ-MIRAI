@@ -1,0 +1,33 @@
+:root { color-scheme: light; font: max(100%, 16px)/1.7 system-ui, sans-serif; color: #183342; background: #f1f5f8; }
+* { box-sizing: border-box; }
+/* Popup viewports start narrow; viewport-relative caps prevent intrinsic sizing. */
+html { min-width: 360px; }
+body { width: 360px; min-width: 360px; margin: 0; }
+main { padding: 16px; }
+h1 { font-size: 1.25rem; line-height: 1.5; margin: 0 0 12px; }
+h2 { font-size: 1.0625rem; margin: 0 0 12px; }
+p { margin: 0 0 12px; overflow-wrap: anywhere; }
+section, form, details { background: #fff; border: 1px solid #cbd6df; border-radius: 10px; padding: 16px; margin-top: 16px; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+input, button { font: inherit; }
+input:not([type=checkbox]) { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #718694; border-radius: 6px; padding: 8px 12px; color: inherit; background: #fff; }
+button { min-height: 44px; border: 1px solid #183342; border-radius: 6px; padding: 8px 12px; color: #fff; background: #183342; cursor: pointer; overflow-wrap: anywhere; }
+button:hover { background: #2b4f62; }
+button.secondary { color: #183342; border-color: #718694; background: #fff; }
+button.secondary:hover { background: #edf5f8; }
+button:disabled { cursor: not-allowed; color: #54636d; background: #e8edf1; border-color: #b8c5ce; }
+.hint { font-size: .875rem; color: #4d6271; margin-top: 4px; }
+.notice, #feedback { padding: 8px; border-radius: 6px; background: #fff2ce; color: #70520a; font-size: .875rem; }
+#feedback { margin-top: 12px; }
+.check { display: flex; align-items: flex-start; gap: 8px; min-height: 44px; font-size: .875rem; padding-block: 8px; }
+.check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #086b53; }
+.actions { display: grid; gap: 8px; }
+.download-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid #718694; border-radius: 6px; color: #183342; background: #fff; overflow-wrap: anywhere; }
+dl { margin: 0 0 16px; font-size: .875rem; }
+dt { color: #4d6271; }
+dd { margin: 0 0 8px; overflow-wrap: anywhere; }
+summary { cursor: pointer; min-height: 44px; font-weight: 600; }
+details p { font-size: .875rem; }
+details p:last-child { margin-bottom: 0; }
+:focus-visible { outline: 3px solid #086b53; outline-offset: 3px; }
+[hidden] { display: none !important; }

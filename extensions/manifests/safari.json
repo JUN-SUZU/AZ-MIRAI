@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "AZ-MIRAI 自動再認証",
+  "version": "1.2.0",
+  "description": "設定したAZ-MIRAIサイトで画面を開かずバックグラウンドで再認証し、現在の接続情報を更新します。",
+  "permissions": ["alarms", "storage"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "scripts": ["core.js", "background.js"], "persistent": false },
+  "action": { "default_popup": "popup.html", "default_title": "AZ-MIRAI 自動再認証" },
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'" }
+}

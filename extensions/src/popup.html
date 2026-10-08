@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AZ-MIRAI 自動再認証</title><link rel="stylesheet" href="popup.css"><script src="core.js" defer></script><script src="popup.js" defer></script></head>
+<body><main><h1>AZ-MIRAI 自動再認証</h1><p id="extension-version" class="hint"></p><p>認証と現在の接続情報をバックグラウンドで更新します。認証ページや操作要求は表示しません。</p>
+<section aria-labelledby="status-heading"><h2 id="status-heading">更新の状態</h2><p id="status" role="status">読み込み中…</p><dl><dt>前回の成功</dt><dd id="last-success">未実行</dd><dt>次回の予定</dt><dd id="next-run">停止中</dd></dl><div class="actions"><button id="renew" type="button">今すぐバックグラウンド更新</button><button id="stop" type="button" class="secondary">自動更新を停止</button></div></section>
+<form id="settings-form"><h2>設定</h2><label for="origin">AZ-MIRAI のサイト URL</label><input id="origin" name="origin" type="url" placeholder="https://mirai.example.org" autocomplete="url" required aria-describedby="site-help"><p class="hint" id="site-help">運営者が案内したサイトを指定してください。保存時に、このサイトだけのアクセス許可を求めます。</p><p class="notice" id="http-note" hidden>HTTP では連携キーを含む通信が暗号化されません。運営者の案内に従って設定してください。</p>
+<label for="interval">更新間隔（分）</label><input id="interval" name="intervalMinutes" type="number" min="15" max="1440" value="60" required><p class="hint">15〜1440分。ブラウザの終了中・スリープ中は実行できません。</p>
+<label class="check"><input id="enabled" name="enabled" type="checkbox"><span>自動再認証を有効にする</span></label>
+<label for="token">連携キー（初回の自動連携ができない場合のみ）</label><input id="token" type="password" autocomplete="off" spellcheck="false" aria-describedby="token-help"><p class="hint" id="token-help">通常は既存のログイン状態から自動連携します。必要な場合だけ、アカウント画面で発行したキーを初期設定時に保存します。保存済みキーは表示しません。</p>
+<p class="hint">有効にすると約1分後から開始します。連携後はログインCookieの期限に依存せず更新します。失敗時も画面や通知を開かず再試行します。</p>
+<button type="submit" id="save">設定を保存</button><p id="feedback" role="status" hidden></p></form>
+<details><summary>保存情報と接続情報</summary><p>サイトURL・更新設定・実行状態・成功時刻・再認証専用の連携キーをブラウザ内に保存します。キーはアカウント画面から失効できます。</p><p>生年月日・Discord ID・パスワード・Cookie・接続元IPの値は拡張機能に保存しません。AZ-MIRAIのサーバーが接続元の国・地域・VPNを判定します。初回のメンバー認証はウェブサイトで行います。</p><p>拡張機能による再認証ではCloudflareの操作や二段階認証入力は要求しません。認証ロールの付与はサーバーの保護設定に従います。</p></details>
+<section aria-labelledby="software-heading"><h2 id="software-heading">拡張機能のバージョン更新</h2><p class="hint">ZIP展開版は配布ページから手動更新します。ストア公開後、ストアからインストールした版はブラウザの更新機能を利用します。</p><a id="download-page" class="download-link" target="_blank" rel="noopener noreferrer" hidden>ダウンロード・更新方法</a></section>
+</main></body></html>

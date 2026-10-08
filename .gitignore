@@ -1,0 +1,58 @@
+# Local environment and credentials (keep the public template)
+.env*
+!.env.example
+.npmrc
+.aws/
+.ssh/
+.codex/
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Runtime data, legacy exports and database backups
+node_modules/
+data/
+backups/
+dumps/
+/account.json
+/server.json
+/blacklist.json
+*.sql
+!migrations/*.sql
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.dump
+*.backup
+
+# Local audit reports and work notes
+/report.txt
+report/
+reports/
+/private-docs/
+
+# Generated output, caches, logs and browser artifacts
+coverage/
+.nyc_output/
+.cache/
+.npm/
+dist/
+build/
+logs/
+*.log
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

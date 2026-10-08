@@ -1,0 +1,44 @@
+{
+  "name": "az-mirai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "PostgreSQL に対応した Discord 認証 BOT とセキュリティダッシュボード",
+  "main": "index.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "prestart": "node scripts/build-extensions.js",
+    "start": "node --env-file-if-exists=.env index.js",
+    "dev": "node --env-file-if-exists=.env --watch index.js",
+    "predev": "node scripts/build-extensions.js",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.js",
+    "db:import": "node --env-file-if-exists=.env scripts/import-legacy.js",
+    "test": "node --test test/*.test.js test/extensions/*.test.js",
+    "test:integration": "node --env-file-if-exists=.env --test test/integration/*.test.js",
+    "test:browser": "node --env-file-if-exists=.env test/browser/dashboard.js",
+    "check": "node scripts/check.js",
+    "blacklist": "node --env-file-if-exists=.env scripts/blacklist.js",
+    "test:browser:broadcasts": "node --env-file-if-exists=.env test/browser/broadcasts.js",
+    "docs:check": "node scripts/check-docs.js",
+    "test:browser:public": "node test/browser/public-pages.js",
+    "extensions:build": "node scripts/build-extensions.js",
+    "extensions:build:store": "node scripts/build-extensions.js --store",
+    "test:extensions": "node --test test/extensions/*.test.js",
+    "test:browser:extensions": "node test/browser/extensions.js"
+  },
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "discord.js": "^14.22.1",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.16.3",
+    "qrcode": "^1.5.4",
+    "speakeasy": "^2.0.0",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "playwright": "^1.64.0",
+    "supertest": "^7.1.4"
+  }
+}
